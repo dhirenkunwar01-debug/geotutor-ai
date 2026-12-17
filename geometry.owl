@@ -1,0 +1,398 @@
+<?xml version="1.0"?>
+<rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+         xmlns:xsd="http://www.w3.org/2001/XMLSchema#"
+         xmlns:rdfs="http://www.w3.org/2000/01/rdf-schema#"
+         xmlns:owl="http://www.w3.org/2002/07/owl#"
+         xml:base="http://www.geotutor.org/ontology/geometry"
+         xmlns="http://www.geotutor.org/ontology/geometry#">
+
+<owl:Ontology rdf:about="http://www.geotutor.org/ontology/geometry"/>
+
+<owl:ObjectProperty rdf:about="#hasDifficulty">
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="#DifficultyLevel"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasFeedback">
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="#Feedback"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasFormula">
+  <rdfs:domain rdf:resource="#GeometricShape"/>
+  <rdfs:range rdf:resource="#Formula"/>
+</owl:ObjectProperty>
+
+<owl:ObjectProperty rdf:about="#hasShape">
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="#GeometricShape"/>
+</owl:ObjectProperty>
+
+<owl:DatatypeProperty rdf:about="#correctAnswer">
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#difficultyValue">
+  <rdfs:domain rdf:resource="#DifficultyLevel"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#feedbackText">
+  <rdfs:domain rdf:resource="#Feedback"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#formulaExpression">
+  <rdfs:domain rdf:resource="#Formula"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#hintText">
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:DatatypeProperty rdf:about="#questionText">
+  <rdfs:domain rdf:resource="#Question"/>
+  <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#string"/>
+</owl:DatatypeProperty>
+
+<owl:Class rdf:about="#Question"/>
+
+<owl:Class rdf:about="#DifficultyLevel"/>
+
+<owl:Class rdf:about="#Feedback"/>
+
+<owl:Class rdf:about="#GeometricShape"/>
+
+<owl:Class rdf:about="#Formula"/>
+
+<owl:Class rdf:about="#Circle">
+  <rdfs:subClassOf rdf:resource="#GeometricShape"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Rectangle">
+  <rdfs:subClassOf rdf:resource="#GeometricShape"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Square">
+  <rdfs:subClassOf rdf:resource="#GeometricShape"/>
+</owl:Class>
+
+<owl:Class rdf:about="#Triangle">
+  <rdfs:subClassOf rdf:resource="#GeometricShape"/>
+</owl:Class>
+
+<owl:NamedIndividual rdf:about="#CircleFormula">
+  <rdf:type rdf:resource="#Formula"/>
+  <formulaExpression rdf:datatype="http://www.w3.org/2001/XMLSchema#string">pi * radius * radius</formulaExpression>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CircleQuestion1">
+  <rdf:type rdf:resource="#Question"/>
+  <hasDifficulty rdf:resource="#Hard"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <hasShape rdf:resource="#CircleShape"/>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">153.86</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply 3.14 by the radius squared.</hintText>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a circle with a radius of 7 cm. Use pi = 3.14.</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Hard">
+  <rdf:type rdf:resource="#DifficultyLevel"/>
+  <difficultyValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">3</difficultyValue>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CorrectFeedback">
+  <rdf:type rdf:resource="#Feedback"/>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Excellent! Your answer is correct. Keep up the good work!</feedbackText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CircleShape">
+  <rdf:type rdf:resource="#Circle"/>
+  <hasFormula rdf:resource="#CircleFormula"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Easy">
+  <rdf:type rdf:resource="#DifficultyLevel"/>
+  <difficultyValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">1</difficultyValue>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#HintFeedback">
+  <rdf:type rdf:resource="#Feedback"/>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Identify the correct area formula for the shape, substitute the given measurements, and calculate the result step by step.</feedbackText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#IncorrectFeedback">
+  <rdf:type rdf:resource="#Feedback"/>
+  <feedbackText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Not quite correct. Review the formula, check your calculations, and try again.</feedbackText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#Medium">
+  <rdf:type rdf:resource="#DifficultyLevel"/>
+  <difficultyValue rdf:datatype="http://www.w3.org/2001/XMLSchema#integer">2</difficultyValue>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RectangleFormula">
+  <rdf:type rdf:resource="#Formula"/>
+  <formulaExpression rdf:datatype="http://www.w3.org/2001/XMLSchema#string">length * width</formulaExpression>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RectangleQuestion1">
+  <rdf:type rdf:resource="#Question"/>
+  <hasDifficulty rdf:resource="#Easy"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <hasShape rdf:resource="#RectangleShape"/>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">32.0</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply the length by the width.</hintText>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a rectangle with a length of 8 cm and a width of 4 cm.</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RectangleShape">
+  <rdf:type rdf:resource="#Rectangle"/>
+  <hasFormula rdf:resource="#RectangleFormula"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SquareFormula">
+  <rdf:type rdf:resource="#Formula"/>
+  <formulaExpression rdf:datatype="http://www.w3.org/2001/XMLSchema#string">side * side</formulaExpression>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SquareQuestion1">
+  <rdf:type rdf:resource="#Question"/>
+  <hasDifficulty rdf:resource="#Easy"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <hasShape rdf:resource="#SquareShape"/>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">25.0</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply the side length by itself.</hintText>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a square with a side length of 5 cm.</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SquareShape">
+  <rdf:type rdf:resource="#Square"/>
+  <hasFormula rdf:resource="#SquareFormula"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TriangleFormula">
+  <rdf:type rdf:resource="#Formula"/>
+  <formulaExpression rdf:datatype="http://www.w3.org/2001/XMLSchema#string">0.5 * base * height</formulaExpression>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TriangleQuestion1">
+  <rdf:type rdf:resource="#Question"/>
+  <hasDifficulty rdf:resource="#Medium"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <hasShape rdf:resource="#TriangleShape"/>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">30.0</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply the length by the width.</hintText>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a triangle with a base of 10 cm and a perpendicular height of 6 cm.</questionText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TriangleShape">
+  <rdf:type rdf:resource="#Triangle"/>
+  <hasFormula rdf:resource="#TriangleFormula"/>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SquareQuestion2">
+  <rdf:type rdf:resource="#Question"/>
+  <hasShape rdf:resource="#SquareShape"/>
+  <hasDifficulty rdf:resource="#Easy"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a square with a side length of 3 cm.</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">9.0</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply the side length by itself.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SquareQuestion3">
+  <rdf:type rdf:resource="#Question"/>
+  <hasShape rdf:resource="#SquareShape"/>
+  <hasDifficulty rdf:resource="#Easy"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a square with a side length of 6 cm.</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">36.0</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply the side length by itself.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SquareQuestion4">
+  <rdf:type rdf:resource="#Question"/>
+  <hasShape rdf:resource="#SquareShape"/>
+  <hasDifficulty rdf:resource="#Easy"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a square with a side length of 9 cm.</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">81.0</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply the side length by itself.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RectangleQuestion2">
+  <rdf:type rdf:resource="#Question"/>
+  <hasShape rdf:resource="#RectangleShape"/>
+  <hasDifficulty rdf:resource="#Easy"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a rectangle with a length of 5 cm and a width of 3 cm.</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">15.0</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply the length by the width.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RectangleQuestion3">
+  <rdf:type rdf:resource="#Question"/>
+  <hasShape rdf:resource="#RectangleShape"/>
+  <hasDifficulty rdf:resource="#Easy"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a rectangle with a length of 7 cm and a width of 4 cm.</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">28.0</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply the length by the width.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#RectangleQuestion4">
+  <rdf:type rdf:resource="#Question"/>
+  <hasShape rdf:resource="#RectangleShape"/>
+  <hasDifficulty rdf:resource="#Easy"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a rectangle with a length of 10 cm and a width of 6 cm.</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">60.0</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply the length by the width.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TriangleQuestion2">
+  <rdf:type rdf:resource="#Question"/>
+  <hasShape rdf:resource="#TriangleShape"/>
+  <hasDifficulty rdf:resource="#Medium"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a triangle with a base of 8 cm and a perpendicular height of 5 cm.</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.0</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply the base by the perpendicular height and divide by 2.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TriangleQuestion3">
+  <rdf:type rdf:resource="#Question"/>
+  <hasShape rdf:resource="#TriangleShape"/>
+  <hasDifficulty rdf:resource="#Medium"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a triangle with a base of 12 cm and a perpendicular height of 7 cm.</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">42.0</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply the base by the perpendicular height and divide by 2.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TriangleQuestion4">
+  <rdf:type rdf:resource="#Question"/>
+  <hasShape rdf:resource="#TriangleShape"/>
+  <hasDifficulty rdf:resource="#Medium"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a triangle with a base of 9 cm and a perpendicular height of 6 cm.</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">27.0</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply the base by the perpendicular height and divide by 2.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#TriangleQuestion5">
+  <rdf:type rdf:resource="#Question"/>
+  <hasShape rdf:resource="#TriangleShape"/>
+  <hasDifficulty rdf:resource="#Medium"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a triangle with a base of 15 cm and a perpendicular height of 8 cm.</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">60.0</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply the base by the perpendicular height and divide by 2.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SquareQuestion5">
+  <rdf:type rdf:resource="#Question"/>
+  <hasShape rdf:resource="#SquareShape"/>
+  <hasDifficulty rdf:resource="#Medium"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a square with a side length of 4.5 cm.</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">20.25</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply the side length by itself.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SquareQuestion6">
+  <rdf:type rdf:resource="#Question"/>
+  <hasShape rdf:resource="#SquareShape"/>
+  <hasDifficulty rdf:resource="#Medium"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a square with a side length of 7.5 cm.</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">56.25</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply the side length by itself.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#SquareQuestion7">
+  <rdf:type rdf:resource="#Question"/>
+  <hasShape rdf:resource="#SquareShape"/>
+  <hasDifficulty rdf:resource="#Medium"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a square with a side length of 12.5 cm.</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">156.25</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply the side length by itself.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CircleQuestion2">
+  <rdf:type rdf:resource="#Question"/>
+  <hasShape rdf:resource="#CircleShape"/>
+  <hasDifficulty rdf:resource="#Hard"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a circle with a radius of 3 cm. Use pi = 3.14. Round your answer to 2 decimal places.</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">28.26</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply 3.14 by the radius squared.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CircleQuestion3">
+  <rdf:type rdf:resource="#Question"/>
+  <hasShape rdf:resource="#CircleShape"/>
+  <hasDifficulty rdf:resource="#Hard"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a circle with a radius of 5 cm. Use pi = 3.14. Round your answer to 2 decimal places.</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">78.5</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply 3.14 by the radius squared.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CircleQuestion4">
+  <rdf:type rdf:resource="#Question"/>
+  <hasShape rdf:resource="#CircleShape"/>
+  <hasDifficulty rdf:resource="#Hard"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a circle with a radius of 8 cm. Use pi = 3.14. Round your answer to 2 decimal places.</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">200.96</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply 3.14 by the radius squared.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CircleQuestion5">
+  <rdf:type rdf:resource="#Question"/>
+  <hasShape rdf:resource="#CircleShape"/>
+  <hasDifficulty rdf:resource="#Hard"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a circle with a radius of 10 cm. Use pi = 3.14. Round your answer to 2 decimal places.</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">314.0</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply 3.14 by the radius squared.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CircleQuestion6">
+  <rdf:type rdf:resource="#Question"/>
+  <hasShape rdf:resource="#CircleShape"/>
+  <hasDifficulty rdf:resource="#Hard"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a circle with a radius of 4.5 cm. Use pi = 3.14. Round your answer to 2 decimal places.</questionText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">63.59</correctAnswer>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply 3.14 by the radius squared.</hintText>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CircleQuestion7">
+  <rdf:type rdf:resource="#Question"/>
+  <hasShape rdf:resource="#CircleShape"/>
+  <hasDifficulty rdf:resource="#Hard"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a circle with a radius of 6.5 cm. Use pi = 3.14. Round your answer to 2 decimal places.</questionText>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply 3.14 by the radius squared.</hintText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">132.67</correctAnswer>
+</owl:NamedIndividual>
+
+<owl:NamedIndividual rdf:about="#CircleQuestion8">
+  <rdf:type rdf:resource="#Question"/>
+  <hasShape rdf:resource="#CircleShape"/>
+  <hasDifficulty rdf:resource="#Hard"/>
+  <hasFeedback rdf:resource="#CorrectFeedback"/>
+  <questionText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Find the area of a circle with a radius of 12.5 cm. Use pi = 3.14. Round your answer to 2 decimal places.</questionText>
+  <hintText rdf:datatype="http://www.w3.org/2001/XMLSchema#string">Multiply 3.14 by the radius squared.</hintText>
+  <correctAnswer rdf:datatype="http://www.w3.org/2001/XMLSchema#decimal">490.63</correctAnswer>
+</owl:NamedIndividual>
+
+
+</rdf:RDF>
